@@ -49,8 +49,8 @@ def timer_events():
     # ---- L2: outage at ~07:30, clock resets to 2000-01-01T00:00:00
     ev += [
         {"type": "power_on", "timer_id": "L2", "seq": 1, "clock": "2000-01-01T00:00:00Z"},
-        # true time = 2000-01-01T00:10:00 + offset; offset from clock_check below = 2026-06-01T07:30:00 - 2000-01-01
-        # -> true 07:40:00 ... arrival clock 02:00:00 -> true 09:30:00
+        # clock_check below: clock 03:00 <-> true 10:30, so offset = true - clock;
+        # arrival clock 02:00 -> true 09:30
         # 0003: 150000 m / 150 min = 1000.00
         {"type": "arrival", "timer_id": "L2", "seq": 2, "race_id": RACE_ID, "ring": "UA-26-0003",
          "clock": "2000-01-01T02:00:00Z"},
